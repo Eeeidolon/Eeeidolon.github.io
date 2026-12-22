@@ -4,120 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aethan Kieth P. Bagasala</title>
-<meta name="claude:search" content="Personal website and portfolio of Aethan Kieth P. Bagasala, an HR Officer who builds Filipino-inspired games with AI. Visitors can open Dangal ng Nayon, pick a Datu, and zoom from an island to its villagers in Salinlahi. Warm painted key art, orange and sea-green sections.">
-<meta name="description" content="HR Officer who builds Filipino-inspired games with AI. Play Dangal ng Nayon and see Salinlahi in development.">
-<meta name="theme-color" content="#07191a">
-<link rel="icon" href="img/datu-olive.webp" type="image/webp">
+<meta name="claude:search" content="Personal website of Aethan Kieth P. Bagasala, an HR Officer with an IT degree who makes things with AI. It shows a short background, two games as selected work, and LinkedIn and GitHub links. Bright white page with a simple blue drawing of a volcano.">
+<meta name="description" content="HR Officer with an IT degree, making things with AI.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#games">Skip to the games</a>
-
-<header class="hero">
-  <picture>
-    <source media="(max-width: 760px)" srcset="img/dangal-key-phone.webp">
-    <img class="hero-art" src="img/dangal-key.webp" width="1672" height="941" fetchpriority="high" alt="Key art from Dangal ng Nayon: a Datu with a blade and woven shield stands before his warriors at a bamboo gate.">
-  </picture>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="name" href="#top">Aethan Bagasala</a>
   <nav aria-label="Main">
-    <a href="#games">Games</a>
-    <a href="#process">How I build</a>
     <a href="#about">About</a>
+    <a href="#work">Work</a>
     <a href="#contact">Contact</a>
   </nav>
-  <div class="hero-text">
-    <h1>Aethan Kieth P. Bagasala</h1>
-    <p>I’m an HR Officer who builds Filipino-inspired games with AI.</p>
-    <a class="button" href="https://eeeidolon.github.io/Dangal-ng-Nayon/">Play Dangal ng Nayon</a>
-  </div>
 </header>
 
-<main>
-  <section class="dangal" id="games" aria-labelledby="dangal-title">
-    <div class="wrap dangal-intro">
-      <h2 id="dangal-title">Dangal ng Nayon</h2>
-      <p>You are the Datu of a small village. Train your Mandirigmas, look after the injured, and choose who fights. Once a bout starts, they fight on their own.</p>
-    </div>
-    <img class="battle" src="img/dangal-battle.webp" srcset="img/dangal-battle-small.webp 800w, img/dangal-battle.webp 1600w" sizes="(max-width: 1240px) 100vw, 1180px" width="1600" height="1069" loading="lazy" alt="A four-against-four bout in a round bamboo arena, with a crowd watching from the fence.">
-
-    <div class="wrap datu">
-      <div class="datu-head">
-        <h3>Which Datu would you be?</h3>
-        <p>Each one leads with a different skill, once per bout.</p>
-      </div>
-      <fieldset>
-        <legend class="sr">Choose a Datu</legend>
-        <label><input type="radio" name="datu" value="olive" checked><img src="img/datu-olive.webp" width="366" height="366" loading="lazy" alt=""><span>Olive and Rattan</span></label>
-        <label><input type="radio" name="datu" value="indigo"><img src="img/datu-indigo.webp" width="366" height="366" loading="lazy" alt=""><span>Indigo and Clay</span></label>
-        <label><input type="radio" name="datu" value="rust"><img src="img/datu-rust.webp" width="366" height="366" loading="lazy" alt=""><span>Rust and Sand</span></label>
-      </fieldset>
-      <div class="skill" aria-live="polite">
-        <p class="skill-name" id="skill-name">Rally Command</p>
-        <p id="skill-text">The Datu and two nearby allies block more often for six seconds.</p>
-        <a class="button" href="https://eeeidolon.github.io/Dangal-ng-Nayon/">Play in your browser</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="salinlahi" aria-labelledby="salinlahi-title">
-    <div class="wrap salinlahi-intro">
-      <h2 id="salinlahi-title">Salinlahi</h2>
-      <p>Choose an island, place your people, and watch their story unfold. They gather food, build homes, raise families and pass on what they know. <strong>In development.</strong></p>
-    </div>
-    <div class="viewer" data-view="island">
-      <div class="frames">
-        <img data-frame="island" src="img/salinlahi-island.webp" srcset="img/salinlahi-island-small.webp 900w, img/salinlahi-island.webp 1800w" sizes="100vw" width="1800" height="1125" loading="lazy" alt="The whole island from above, with mountains, forests and rivers.">
-        <img data-frame="village" src="img/salinlahi-village.webp" srcset="img/salinlahi-village-small.webp 900w, img/salinlahi-village.webp 1800w" sizes="100vw" width="1800" height="1125" loading="lazy" alt="A village of thatched houses and small farms beside a river." aria-hidden="true">
-        <img data-frame="close" src="img/salinlahi-close.webp" srcset="img/salinlahi-close-small.webp 900w, img/salinlahi-close.webp 1800w" sizes="100vw" width="1800" height="1125" loading="lazy" alt="Villagers cooking and talking between their homes, with a horse grazing nearby." aria-hidden="true">
-      </div>
-      <div class="zoom" role="group" aria-label="Zoom level">
-        <button type="button" data-to="island" aria-pressed="true">Island</button>
-        <button type="button" data-to="village" aria-pressed="false">Village</button>
-        <button type="button" data-to="close" aria-pressed="false">People</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="process" id="process" aria-labelledby="process-title">
+<main id="main">
+  <section class="hero" id="top">
     <div class="wrap">
-      <h2 id="process-title">AI writes the code. I decide what the game should be.</h2>
-      <div class="process-grid">
-        <p class="lead">I describe what I want, then play what comes back. If it feels wrong, it changes or it goes.</p>
-        <article>
-          <h3>I turned down a whole new set of trees</h3>
-          <p>Salinlahi got a full set of new tropical trees and mountains. I tried them in the game and went back to the first version. The new set is still there as an option.</p>
-        </article>
-        <article>
-          <h3>Horses were getting stuck inside houses</h3>
-          <p>Villagers checked for people before building, but not for horses. In one twenty-day test, three wild horses ended up trapped. After the fix, the same test had none.</p>
-        </article>
-      </div>
+      <h1>Hi, I’m Aethan. I work in HR, and I make things with AI.</h1>
+      <a class="button" href="https://www.linkedin.com/in/aethan-kieth-bagasala-a31826380/">Connect on LinkedIn</a>
+    </div>
+    <svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A simple drawing of Mayon Volcano">
+      <path fill="#fff" d="M812 66c18-26 52-22 66-40 20-24 66-22 78 2 34-8 56 18 42 36 26 4 26 30-2 32-50 4-88-10-126-6-24 2-46-2-58-24z"/>
+      <path fill="#2f55c8" d="M0 420V398C330 372 590 262 762 78q8-10 18-8l14 6 16-8q10 0 18 10C1000 262 1270 372 1600 398V420z"/>
+      <path fill="#2546ab" d="M810 68q10 0 18 10C1000 262 1270 372 1600 398V420H930C880 330 850 250 838 190 830 150 800 120 794 76z"/>
+      <path fill="#17317f" d="M0 420V404C260 380 420 398 640 404s420-22 620-14 260 10 340 12V420z"/>
+    </svg>
+  </section>
+
+  <section class="wrap about" id="about">
+    <h2>About me</h2>
+    <div class="story">
+      <p>I’m an HR Officer with an IT degree. I took up BS Information Technology at STI College Legazpi, and did my on-the-job training as a project manager.</p>
+      <p>These days my work is in HR. I also use AI to build my own projects, and I want to keep making more.</p>
     </div>
   </section>
 
-  <section class="about" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <h2 id="about-title">From IT to HR, still building</h2>
-      <ol>
-        <li><h3>BS Information Technology</h3><p>STI College Legazpi</p></li>
-        <li><h3>Project manager</h3><p>On-the-job training</p></li>
-        <li><h3>HR Officer</h3><p>My job today</p></li>
-        <li><h3>Game builder</h3><p>Dangal ng Nayon, Salinlahi, and more to come</p></li>
-      </ol>
-    </div>
+  <section class="wrap work" id="work">
+    <h2>Things I’ve made</h2>
+    <article>
+      <img src="img/dangal-battle.webp" srcset="img/dangal-battle-small.webp 800w, img/dangal-battle.webp 1600w" sizes="(max-width: 760px) 100vw, 560px" width="1600" height="1069" loading="lazy" alt="Dangal ng Nayon: two teams of fighters in a round bamboo arena.">
+      <h3>Dangal ng Nayon</h3>
+      <p>A browser game where you lead a village and choose who fights for it.</p>
+      <a href="https://eeeidolon.github.io/Dangal-ng-Nayon/">Play Dangal ng Nayon</a>
+    </article>
+    <article>
+      <img src="img/salinlahi-village.webp" srcset="img/salinlahi-village-small.webp 900w, img/salinlahi-village.webp 1800w" sizes="(max-width: 760px) 100vw, 560px" width="1800" height="1125" loading="lazy" alt="Salinlahi: a small village of thatched houses beside a river.">
+      <h3>Salinlahi</h3>
+      <p>An island where families settle and grow while you watch. I’m still working on this one.</p>
+    </article>
   </section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <h2>See what I’m building next</h2>
-    <div class="links">
-      <a class="button" href="https://www.linkedin.com/in/aethan-kieth-bagasala-a31826380/">Connect on LinkedIn</a>
-      <a class="button quiet" href="https://github.com/Eeeidolon">Follow me on GitHub</a>
-    </div>
-    <p>Game art made with AI and shown as it appears in the games.</p>
+    <h2>Let’s connect</h2>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/aethan-kieth-bagasala-a31826380/">LinkedIn</a></li>
+      <li><a href="https://github.com/Eeeidolon">GitHub</a></li>
+    </ul>
+    <p>Aethan Kieth P. Bagasala</p>
   </div>
 </footer>
-<script src="script.js"></script>
 </body>
 </html>
