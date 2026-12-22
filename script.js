@@ -53,7 +53,7 @@ function buildEvening(wide) {
   clouds[2].userData.x = wide ? 10.1 : 1.6;
   const stops = wide
     ? [{ x: 0, y: 3.6, z: 17, tx: 0, ty: 5.6, tz: -6 }, { x: 5, y: 3, z: 14, tx: 16, ty: 5, tz: -16 }, { x: 13, y: 4, z: 13, tx: 1, ty: 5.5, tz: -16 }, { x: 3, y: 9.5, z: 7, tx: 8, ty: 9.2, tz: -16 }, { x: 8.5, y: 5, z: 27, tx: 8.5, ty: 11.6, tz: -16 }]
-    : [{ x: 0, y: 3.6, z: 21, tx: 0, ty: 7.4, tz: -6 }, { x: -3, y: 3.2, z: 15, tx: 0, ty: 3.4, tz: -16 }, { x: 3, y: 4, z: 17, tx: 0, ty: 3.6, tz: -16 }, { x: 2, y: 9.5, z: 9, tx: 0, ty: 7.4, tz: -16 }, { x: 0, y: 5.5, z: 28, tx: 0, ty: 10.6, tz: -16 }];
+    : [{ x: 0, y: 3.6, z: 21, tx: 0, ty: 7.4, tz: -6 }, { x: -3, y: 3.2, z: 15, tx: 0, ty: 3.4, tz: -16 }, { x: 3, y: 4, z: 17, tx: 0, ty: 3.6, tz: -16 }, { x: 2, y: 9.5, z: 9, tx: 0, ty: 7.4, tz: -16 }, { x: 0, y: 5.5, z: 28, tx: 0, ty: 13, tz: -16 }];
   Object.assign(view, stops[0]);
   if (!still) stops.slice(1).forEach((stop, i) => master.to(view, stop, i));
 
@@ -110,7 +110,7 @@ gsap.matchMedia().add({ wide: '(min-aspect-ratio: 1/1)', narrow: '(max-aspect-ra
   gsap.to('.intro', { y: -90, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '25% top', end: '75% top', scrub: true } });
   all('.panel').forEach((panel, i) => {
     gsap.from(panel, { y: 90, rotation: i % 2 ? -2.5 : 2.5, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: panel, start: 'top 85%' } });
-    gsap.from(panel.querySelectorAll('.row,:scope > p'), { y: 34, opacity: 0, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: panel, start: 'top 75%' } });
+    gsap.from(panel.querySelectorAll('.row,li,:scope > p'), { y: 34, opacity: 0, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: panel, start: 'top 75%' } });
   });
   gsap.from('.work > h2', { y: 50, autoAlpha: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.work > h2', start: 'top 85%' } });
   all('.project').forEach((card, i) => {
