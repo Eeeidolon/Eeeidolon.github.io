@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aethan Kieth P. Bagasala</title>
-<meta name="claude:search" content="Personal website of Aethan Kieth P. Bagasala, an HR Officer with an IT degree who makes things with AI. It shows a short background, two games as selected work, and LinkedIn and GitHub links. Bright white page with a simple blue drawing of a volcano.">
-<meta name="description" content="HR Officer with an IT degree, making things with AI.">
+<meta name="claude:search" content="Personal website of Aethan Kieth P. Bagasala, who works in HR and makes things with AI. A 3D tarsier on a branch follows the pointer, waves and answers three questions. Below are his background, two games and contact links. Soft green, rounded and friendly.">
+<meta name="description" content="Aethan works in HR and makes things with AI. Meet the tarsier, see the projects and get in touch.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,51 +24,73 @@
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
-      <h1>Hi, I’m Aethan. I work in HR, and I make things with AI.</h1>
-      <a class="button" href="https://www.linkedin.com/in/aethan-kieth-bagasala-a31826380/">Connect on LinkedIn</a>
+    <div class="hero-text">
+      <h1>Hi, I’m Aethan. I work in HR and <em>make things with AI.</em></h1>
+      <div class="ask">
+        <p id="ask-label">Ask the tarsier</p>
+        <div role="group" aria-labelledby="ask-label">
+          <button type="button" data-say="Aethan is an HR Officer with an IT degree.">What do you do?</button>
+          <button type="button" data-say="Two games so far: Dangal ng Nayon and Salinlahi.">What have you made?</button>
+          <button type="button" data-say="LinkedIn is best. The link is at the bottom.">How do I reach you?</button>
+        </div>
+      </div>
     </div>
-    <svg viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A simple drawing of Mayon Volcano">
-      <path fill="#fff" d="M812 66c18-26 52-22 66-40 20-24 66-22 78 2 34-8 56 18 42 36 26 4 26 30-2 32-50 4-88-10-126-6-24 2-46-2-58-24z"/>
-      <path fill="#2f55c8" d="M0 420V398C330 372 590 262 762 78q8-10 18-8l14 6 16-8q10 0 18 10C1000 262 1270 372 1600 398V420z"/>
-      <path fill="#2546ab" d="M810 68q10 0 18 10C1000 262 1270 372 1600 398V420H930C880 330 850 250 838 190 830 150 800 120 794 76z"/>
-      <path fill="#17317f" d="M0 420V404C260 380 420 398 640 404s420-22 620-14 260 10 340 12V420z"/>
-    </svg>
+    <div class="pet">
+      <img src="img/tarsier.webp" width="1100" height="1000" fetchpriority="high" alt="A cartoon tarsier with big golden eyes, sitting on a branch and waving.">
+      <canvas aria-hidden="true"></canvas>
+      <p class="bubble" role="status">Kumusta!</p>
+    </div>
   </section>
 
-  <section class="wrap about" id="about">
+  <section class="wrap" id="about">
     <h2>About me</h2>
-    <div class="story">
-      <p>I’m an HR Officer with an IT degree. I took up BS Information Technology at STI College Legazpi, and did my on-the-job training as a project manager.</p>
-      <p>These days my work is in HR. I also use AI to build my own projects, and I want to keep making more.</p>
+    <div class="cards">
+      <article>
+        <img src="img/icon-hr.webp" width="240" height="240" loading="lazy" alt="">
+        <div><h3>HR Officer</h3><p>This is my job today.</p></div>
+      </article>
+      <article>
+        <img src="img/icon-pm.webp" width="240" height="240" loading="lazy" alt="">
+        <div><h3>Project manager</h3><p>I did this for my on-the-job training, while taking up BS Information Technology at STI College Legazpi.</p></div>
+      </article>
+      <article>
+        <img src="img/icon-ai.webp" width="240" height="240" loading="lazy" alt="">
+        <div><h3>Building with AI</h3><p>I use AI to make my own projects, and I want to keep making more.</p></div>
+      </article>
     </div>
   </section>
 
-  <section class="wrap work" id="work">
+  <section class="wrap" id="work">
     <h2>Things I’ve made</h2>
-    <article>
-      <img src="img/dangal-battle.webp" srcset="img/dangal-battle-small.webp 800w, img/dangal-battle.webp 1600w" sizes="(max-width: 760px) 100vw, 560px" width="1600" height="1069" loading="lazy" alt="Dangal ng Nayon: two teams of fighters in a round bamboo arena.">
-      <h3>Dangal ng Nayon</h3>
-      <p>A browser game where you lead a village and choose who fights for it.</p>
-      <a href="https://eeeidolon.github.io/Dangal-ng-Nayon/">Play Dangal ng Nayon</a>
-    </article>
-    <article>
-      <img src="img/salinlahi-village.webp" srcset="img/salinlahi-village-small.webp 900w, img/salinlahi-village.webp 1800w" sizes="(max-width: 760px) 100vw, 560px" width="1800" height="1125" loading="lazy" alt="Salinlahi: a small village of thatched houses beside a river.">
-      <h3>Salinlahi</h3>
-      <p>An island where families settle and grow while you watch. I’m still working on this one.</p>
-    </article>
+    <div class="projects">
+      <a href="https://eeeidolon.github.io/Dangal-ng-Nayon/">
+        <img src="img/dangal-battle.webp" srcset="img/dangal-battle-small.webp 800w, img/dangal-battle.webp 1600w" sizes="(max-width: 760px) 100vw, 590px" width="1600" height="1069" loading="lazy" alt="Two teams of fighters in a round bamboo arena.">
+        <h3>Dangal ng Nayon</h3>
+        <p>A browser game where you lead a village and choose who fights for it.</p>
+        <span>Play the game</span>
+      </a>
+      <div>
+        <img src="img/salinlahi-village.webp" srcset="img/salinlahi-village-small.webp 900w, img/salinlahi-village.webp 1800w" sizes="(max-width: 760px) 100vw, 590px" width="1800" height="1125" loading="lazy" alt="A small village of thatched houses beside a river.">
+        <h3>Salinlahi</h3>
+        <p>An island where families settle and grow while you watch. I’m still working on this one.</p>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <h2>Let’s connect</h2>
-    <ul>
-      <li><a href="https://www.linkedin.com/in/aethan-kieth-bagasala-a31826380/">LinkedIn</a></li>
-      <li><a href="https://github.com/Eeeidolon">GitHub</a></li>
-    </ul>
-    <p>Aethan Kieth P. Bagasala</p>
+    <div>
+      <h2>Let’s connect</h2>
+      <p class="links">
+        <a class="button" href="https://www.linkedin.com/in/aethan-kieth-bagasala-a31826380/">LinkedIn</a>
+        <a class="button quiet" href="https://github.com/Eeeidolon">GitHub</a>
+      </p>
+      <p>Aethan Kieth P. Bagasala</p>
+    </div>
+    <img src="img/tarsier-peek.webp" width="760" height="495" loading="lazy" alt="">
   </div>
 </footer>
+<script type="module" src="script.js"></script>
 </body>
 </html>
