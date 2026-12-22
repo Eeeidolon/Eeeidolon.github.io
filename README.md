@@ -1,5 +1,7 @@
 # Aethan Kieth P. Bagasala: personal website
 
+**[Visit my website](https://eeeidolon.github.io/)**
+
 Plain HTML, CSS and JavaScript, with no build step. Serve the folder to see the 3D view, for example with `python -m http.server 8000`.
 
 - `index.html`: all the words and links.
