@@ -59,8 +59,19 @@ function buildEvening(wide) {
 
   sun.position.set(wide ? 18 : 7, wide ? 7 : 9, -36);
   master.to(sun.position, { y: 2.5 }, 0).to(sun.position, { y: -3 }, 1).to(sun.position, { y: -9 }, 2);
-  const mx = wide ? 25 : 9; moon.position.set(mx, -14, -40);
-  master.to(moon.position, { y: 13 }, 3);
+  // On tall screens the moon ends between the menu and "Let's connect", so it never sits behind the words.
+  let moonX = 25, moonY = 13;
+  if (!wide) {
+    const end = stops[still ? 0 : 4], { clientWidth: w, clientHeight: h } = world.renderer.domElement;
+    const gap = (find('header').offsetTop + find('header').offsetHeight + parseFloat(getComputedStyle(find('footer')).paddingTop)) / 2;
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    camera.position.set(end.x, end.y, end.z); camera.lookAt(end.tx, end.ty, end.tz); camera.updateMatrixWorld();
+    const ray = new T.Vector3(.5, 1 - gap / h * 2, .5).unproject(camera).sub(camera.position);
+    ray.multiplyScalar((-40 - end.z) / ray.z);
+    moonX = end.x + ray.x; moonY = end.y + ray.y;
+  }
+  moon.position.set(moonX, -14, -40);
+  master.to(moon.position, { y: moonY }, 3);
 
   shade(scene.fog.color, ['#f08a80', '#c46a86', '#974f7e', '#6b3576', '#2a2a66']);
   shade(light.color, ['#fff1d8', '#ffc9a0', '#ecb4c0', '#d9a0e0', '#a9bdff']);
@@ -80,6 +91,9 @@ function buildEvening(wide) {
 // Each section brings in the next part of the evening, ending before its heading is halfway up the screen.
 const sectionProgress = () => sections.reduce((sum, el) => sum + gsap.utils.clamp(0, 1, (innerHeight - el.getBoundingClientRect().top) / (innerHeight * .55)), 0);
 const follow = jump => jump ? master.time(sectionProgress()) : gsap.to(master, { time: sectionProgress(), duration: .7, ease: 'power2.out', overwrite: true });
+
+// Where to scroll for an element's top to reach part of the screen. Uses its resting place, not where its entrance starts from.
+const reach = (el, part) => () => { let y = 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop; return y - innerHeight * part; };
 
 world?.clouds.forEach(cloud => { cloud.userData.x = cloud.position.x; });
 let opened = false;
@@ -109,12 +123,12 @@ gsap.matchMedia().add({ wide: '(min-aspect-ratio: 1/1)', narrow: '(max-aspect-ra
 
   gsap.to('.intro', { y: -90, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '25% top', end: '75% top', scrub: true } });
   all('.panel').forEach((panel, i) => {
-    gsap.from(panel, { y: 90, rotation: i % 2 ? -2.5 : 2.5, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: panel, start: 'top 85%' } });
-    gsap.from(panel.querySelectorAll('.row,li,:scope > p'), { y: 34, opacity: 0, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: panel, start: 'top 75%' } });
+    gsap.from(panel, { y: 90, rotation: i % 2 ? -2.5 : 2.5, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: panel, start: reach(panel, .85) } });
+    gsap.from(panel.querySelectorAll('.row,li,:scope > p'), { y: 34, opacity: 0, stagger: .12, duration: .8, delay: .15, ease: 'power3.out', scrollTrigger: { trigger: panel, start: reach(panel, .85) } });
   });
-  gsap.from('.work > h2', { y: 50, autoAlpha: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.work > h2', start: 'top 85%' } });
+  gsap.from('.work > h2', { y: 50, autoAlpha: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.work > h2', start: reach(find('.work > h2'), .85) } });
   all('.project').forEach((card, i) => {
-    gsap.from(card, { y: 110, rotation: i ? 4 : -4, autoAlpha: 0, duration: 1.2, delay: wide ? i * .12 : 0, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 88%' } });
+    gsap.from(card, { y: 110, rotation: i ? 4 : -4, autoAlpha: 0, duration: 1.2, delay: wide ? i * .12 : 0, ease: 'expo.out', scrollTrigger: { trigger: card, start: reach(card, .88) } });
     gsap.fromTo(card.querySelector('img'), { scale: 1.22 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom 60%', scrub: true } });
   });
   SplitText.create('footer h2', { type: 'words,chars', onSplit: self => gsap.from(self.chars, { y: 80, autoAlpha: 0, rotation: () => gsap.utils.random(-14, 14), stagger: .035, duration: .9, ease: 'back.out(1.8)', scrollTrigger: { trigger: 'footer', start: 'top 45%' } }) });
