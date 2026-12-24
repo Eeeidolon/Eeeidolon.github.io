@@ -128,8 +128,8 @@ gsap.matchMedia().add({ wide: '(min-aspect-ratio: 1/1)', narrow: '(max-aspect-ra
   });
   gsap.from('.work > h2', { y: 50, autoAlpha: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.work > h2', start: reach(find('.work > h2'), .85) } });
   all('.project').forEach((card, i) => {
-    gsap.from(card, { y: 110, rotation: i ? 4 : -4, autoAlpha: 0, duration: 1.2, delay: wide ? i * .12 : 0, ease: 'expo.out', scrollTrigger: { trigger: card, start: reach(card, .88) } });
-    gsap.fromTo(card.querySelector('img'), { scale: 1.22 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom 60%', scrub: true } });
+    gsap.from(card, { y: 110, rotation: i % 2 ? -4 : i ? 4 : 0, autoAlpha: 0, duration: 1.2, delay: wide && i > 1 ? .12 : 0, ease: 'expo.out', scrollTrigger: { trigger: card, start: reach(card, .88) } });
+    if (card.querySelector('img')) gsap.fromTo(card.querySelector('img'), { scale: 1.22 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom 60%', scrub: true } });
   });
   SplitText.create('footer h2', { type: 'words,chars', onSplit: self => gsap.from(self.chars, { y: 80, autoAlpha: 0, rotation: () => gsap.utils.random(-14, 14), stagger: .035, duration: .9, ease: 'back.out(1.8)', scrollTrigger: { trigger: 'footer', start: 'top 45%' } }) });
 
